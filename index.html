@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CinePulse</title>
+
+<style>
+body{
+    margin:0;
+    background:#0f0f0f;
+    color:white;
+    font-family:Arial;
+}
+
+header{
+    background:#141414;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:#e50914;
+    font-size:30px;
+    font-weight:bold;
+}
+
+nav{
+    display:flex;
+    gap:20px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:16px;
+}
+
+nav a:hover{
+    color:red;
+    font-size:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-size:16px;
+}
+
+nav a:hover{
+    color:red;
+    font-size:25px;
+}s
+    color:#e50914;
+    font-size:30px;
+    font-weight:bold;
+}
+
+input{
+    padding:10px;
+    width:250px;
+    border-radius:5px;
+    border:none;
+}
+
+.banner{
+    padding:60px;
+    min-height:300px;
+    background:
+    linear-gradient(to right,rgba(0,0,0,0.9),rgba(0,0,0,0.3)),
+    url("https://image.tmdb.org/t/p/original/4q2NNj4S5dG2RLF9CpXsej7yXl.jpg");
+    background-size:cover;
+    background-position:center;
+}
+
+.banner h1{
+    font-size:45px;
+}
+
+.container{
+    padding:20px;
+}
+
+.movies{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:#1c1c1c;
+    width:200px;
+    border-radius:15px;
+    overflow:hidden;
+    transition:0.3s;
+    box-shadow:0 0 15px rgba(255,255,255,0.1);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.card img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+}
+
+.card h3{
+    padding:10px;
+}
+
+button{
+    margin:10px;
+    padding:10px;
+    background:#e50914;
+    color:white;
+    border:0;
+    border-radius:5px;
+}
+
+</style>
+</head>
+
+<script>
+
+function searchMovie(){
+
+let input = document.getElementById("searchBox").value.toLowerCase();
+
+let cards = document.getElementsByClassName("card");
+
+for(let i=0;i<cards.length;i++){
+
+let name = cards[i].innerText.toLowerCase();
+
+if(name.includes(input)){
+cards[i].style.display="block";
+}
+else{
+cards[i].style.display="none";
+}
+
+}
+
+}
+
+</script>
+<body>
+
+<header>
+
+<div class="logo">🎬 CinePulse</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Movies</a>
+<a href="#">Trending</a>
+<a href="#">About</a>
+</nav>
+
+<input id="searchBox" onkeyup="searchMovie()" placeholder="Search movies...">
+
+</header>
+
+
+<div class="banner">
+
+<h1>🎬 Iron Man 2</h1>
+
+<p>
+Tony Stark returns with new technology, new enemies 
+and an action-packed adventure.
+</p>
+
+<button onclick="trailer('Iron Man 2')">
+Watch Trailer ▶
+</button>
+
+</div>
+
+<h1>Welcome to CinePulse</h1>
+<p>Latest movies, trailers and entertainment updates</p>
+
+</div>
+
+
+<div class="container">
+
+<h2>🔥 Trending Movies</h2>
+
+<div class="movies">
+
+
+<div class="card">
+<img src="https://image.tmdb.org/t/p/w500/6WBeq4fCfn7AN0o21W9qNcRF2l9.jpg">
+<h3>Iron Man 2</h3>
+
+
+<p>⭐ Rating: 6.9/10</p>
+<p>📅 Year: 2010</p>
+<p>🎭 Genre: Action, Sci-Fi</p>
+
+<button onclick="trailer('Iron Man 2')">Trailer ▶</button>
+</div>
+
+
+<div class="card">
+<img src="https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg">
+<h3>Spider-Man</h3>
+<p>⭐ Rating: 8.2/10</p>
+<p>📅 Year: 2021</p>
+<p>🎭 Genre: Action, Adventure</p>
+<button onclick="trailer('Spider-Man')">Trailer ▶</button>
+</div>
+
+
+<div class="card">
+<img src="https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg">
+<h3>Batman</h3><p>⭐ Rating: 7.8/10</p>
+<p>📅 Year: 2022</p>
+<p>🎭 Genre: Crime, Action</p>
+<button onclick="trailer('Batman')">Trailer ▶</button>
+</div>
+
+
+</div>
+
+</div>
+
+<script>
+console.log("Trailer function loaded");
+
+function trailer(movie){
+
+
+"Iron Man 2":"https://www.youtube.com/embed/BoohRoVA9WQ?autoplay=1",
+
+"Spider-Man":"https://www.youtube.com/embed/JfVOs4VSpmA?autoplay=1",
+
+"Batman":"https://www.youtube.com/embed/mqqft2x_Aa4?autoplay=1",
+
+"The Dark Knight":"https://www.youtube.com/embed/EXeTwQWrcwY?autoplay=1",
+
+"Wonder Woman 1984":"https://www.youtube.com/embed/sfM7_JLk-84?autoplay=1",
+
+"Godzilla vs Kong":"https://www.youtube.com/embed/odM92ap8_c0?autoplay=1"
+
+};
+
+if(trailers[movie]){
+document.getElementById("player").style.display="block";
+document.getElementById("videoFrame").src=trailers[movie];
+}
+else{
+alert("Trailer not available.");
+}
+
+}
+
+function closeTrailer(){
+
+document.getElementById("player").style.display="none";
+document.getElementById("videoFrame").src="";
+
+}
+</script>
+
+
+
+
+
+
+<h2>⚡ Action Movies</h2>
+
+<div class="movies">
+
+<div class="card">
+<img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg">
+<h3>The Dark Knight</h3>
+<p>⭐ Rating: 9.0/10</p>
+<p>📅 Year: 2008</p>
+<p>🎭 Genre: Action, Crime</p>
+<button onclick="trailer('The Dark Knight')">Trailer ▶</button>
+</div>
+
+<div class="card">
+<img src="https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg">
+<h3>Spider-Man</h3>
+<p>⭐ Rating: 8.2/10</p>
+<p>📅 Year: 2021</p>
+<p>🎭 Genre: Action, Adventure</p>
+<button onclick="trailer('Spider-Man')">Trailer ▶</button>
+</div>
+
+</div>
+<h2>🆕 Latest Releases</h2>
+
+<div class="movies">
+
+<div class="card">
+<img src="https://image.tmdb.org/t/p/w500/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg">
+<h3>Wonder Woman 1984</h3>
+<p>⭐ Rating: 6.1/10</p>
+<p>📅 Year: 2020</p>
+<p>🎭 Genre: Action, Fantasy</p>
+<button onclick="trailer('Wonder Woman 1984')">Trailer ▶</button>
+</div>
+
+
+<div class="card">
+<img src="images/godzilla.jpg">
+<h3>Godzilla vs Kong</h3>
+<p>⭐ Rating: 6.3/10</p>
+<p>📅 Year: 2021</p>
+<p>🎭 Genre: Action, Monster</p>
+<button onclick="trailer('Godzilla vs Kong')">Trailer ▶</button>
+</div>
+
+</div>
+<h2>🎥 Bollywood Movies</h2>
+
+<div class="movies">
+
+<div class="card">
+<img src="https://image.tmdb.org/t/p/w500/2lECpi35Hnbpa4y46JX0aY3AWTy.jpg">
+<h3>Jawan</h3>
+<p>⭐ Rating: 7.0/10</p>
+<p>📅 Year: 2023</p>
+<p>🎭 Genre: Action, Thriller</p>
+<button onclick="trailer('Jawan')">Trailer ▶</button>
+</div>
+
+<div class="card">
+<img src="https://image.tmdb.org/t/p/w500/4XmDj7U9uQx2V5P4vB5TzQ0N4hV.jpg">
+<h3>Pathaan</h3>
+<p>⭐ Rating: 6.6/10</p>
+<p>📅 Year: 2023</p>
+<p>🎭 Genre: Action, Spy</p>
+<button onclick="trailer('Pathaan')">Trailer ▶</button>
+</div>
+
+<div class="card">
+<img src="https://image.tmdb.org/t/p/w500/wv6oWAleCJZUk5htrGg413t3GCy.jpg">
+<h3>Animal</h3>
+<p>⭐ Rating: 6.7/10</p>
+<p>📅 Year: 2023</p>
+<p>🎭 Genre: Action, Crime</p>
+<button onclick="trailer('Animal')">Trailer ▶</button>
+</div>
+
+</div>
+<div id="player" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999;">
+
+    <button onclick="closeTrailer()"
+    style="position:absolute; top:20px; right:30px; font-size:30px; background:red; color:white; border:none; padding:8px 15px; cursor:pointer;">
+        ✖
+    </button>
+
+    <iframe id="videoFrame"
+        width="80%"
+        height="80%"
+        style="position:absolute; top:10%; left:10%; border:none;"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+</iframe>
+
+</div>
+</body>
+</html>
